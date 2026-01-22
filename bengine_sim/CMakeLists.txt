@@ -76,6 +76,9 @@ set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} ${GAZEBO_CXX_FLAGS}")
 ## The recommended prefix ensures that target names across packages don't collide
 # add_executable(${PROJECT_NAME}_node src/bengine_sim_node.cpp)
 add_executable(bengine_servo src/body.cpp src/servo.cpp)
+add_executable(bengine_external_force src/external_force.cpp)
+add_executable(bengine_move_kinetic src/move_publisher.cpp)
+add_executable(bengine_keyboard src/control_keyboard.cpp)
 
 ## Rename C++ executable without prefix
 ## The above recommended prefix causes long target names, the following renames the
@@ -93,6 +96,9 @@ add_dependencies(bengine_servo bengine_legged_msgs_gencpp)
 #   ${catkin_LIBRARIES}
 # )
 target_link_libraries(bengine_servo ${catkin_LIBRARIES})
+target_link_libraries(bengine_external_force ${catkin_LIBRARIES})
+target_link_libraries(bengine_move_kinetic ${catkin_LIBRARIES})
+target_link_libraries(bengine_keyboard ${catkin_LIBRARIES})
 
 #############
 ## Install ##

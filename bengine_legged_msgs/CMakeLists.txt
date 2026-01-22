@@ -51,7 +51,9 @@ find_package(catkin REQUIRED COMPONENTS
 ## Generate messages in the 'msg' folder
 add_message_files(
   FILES
+  MotorPD.msg
   IMU.msg
+  Cartesian.msg
   MotorState.msg
   MotorCmd.msg
   LowState.msg
