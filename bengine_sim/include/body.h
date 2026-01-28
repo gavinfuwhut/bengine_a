@@ -17,8 +17,10 @@ extern bengine_legged_msgs::LowCmd lowCmd;
 extern bengine_legged_msgs::LowState lowState;
 extern bengine_legged_msgs::MotorPD motorPD;
 
-void stand();
 void motion_init();
+void paramInit();
+void stand();
+void sit();
 void sendServoCmd();
 void moveAllPosition(double* jointPositions, double duration);
 }

@@ -28,16 +28,18 @@ char getch() {
 //自己按需编写
 void printHelp() {
     std::cout << "\n=== 四足机器人控制说明 ===" << std::endl;
-    std::cout << "w/s: 前进/后退" << std::endl;
-    std::cout << "a/d: 左转/右转" << std::endl;
-    std::cout << "q/e: 左横移/右横移" << std::endl;
-    std::cout << "1: kp_x+1" << std::endl;
-    std::cout << "2: kp_z+1" << std::endl;
-    std::cout << "3: kd_x+1" << std::endl;
-    std::cout << "4: kd_z+1" << std::endl;
-    std::cout << "5: 坐下状态" << std::endl;
-    std::cout << "空格: 紧急停止" << std::endl;
-    std::cout << "h: 显示帮助" << std::endl;
+    std::cout << "w/s: 站立/座下" << std::endl;
+    std::cout << "a/d: " << std::endl;
+    std::cout << "q/e: " << std::endl;
+    std::cout << "1: 髋关节KP+1" << std::endl;
+    std::cout << "2: 大腿关节KP+1" << std::endl;
+    std::cout << "3: 小腿关节KP+1" << std::endl;
+    std::cout << "4: 髋关节kd+1" << std::endl;
+    std::cout << "5: 大腿关节kd+1" << std::endl;
+    std::cout << "6: 小腿关节kd+1" << std::endl;
+    std::cout << "7: " << std::endl;
+    std::cout << "空格: " << std::endl;
+    std::cout << "h: " << std::endl;
     std::cout << "x: 退出程序" << std::endl;
     std::cout << "========================\n" << std::endl;
 }
@@ -52,14 +54,14 @@ int main(int argc, char **argv)
 	bengine_legged_msgs::MotorPD msg;
     for(int i=0;i<4;i++)
     {
-        msg.KP[i*3+0] = 5;
-        msg.KD[i*3+0] = 1;
+        msg.KP[i*3+0] = 100;
+        msg.KD[i*3+0] = 35;
 
-        msg.KP[i*3+1] = 10;
-        msg.KD[i*3+1] = 2;
+        msg.KP[i*3+1] = 135;
+        msg.KD[i*3+1] = 40;
 
-        msg.KP[i*3+2] = 10;
-        msg.KD[i*3+2] = 2;
+        msg.KP[i*3+2] = 150;
+        msg.KD[i*3+2] = 45;
     }
     
      printHelp();   
@@ -75,15 +77,15 @@ int main(int argc, char **argv)
         switch (key) 
         {
             case '1':
-                // 起立
-                msg.KP[0] ++;  // 或任何 0-255 的值
+                
+                msg.KP[0] ++;  
                 msg.KP[0+3] ++;
                 msg.KP[0+6] ++;
                 msg.KP[0+9] ++;
                 std::cout << "髋关节KP="<< msg.KP[0] <<std::endl;             
                 break;
             case '2':
-                msg.KP[1] ++;  // 或任何 0-255 的值
+                msg.KP[1] ++;  
                 msg.KP[1+3] ++;
                 msg.KP[1+6] ++;
                 msg.KP[1+9] ++;
@@ -97,15 +99,15 @@ int main(int argc, char **argv)
                 std::cout << "小腿关节.KP=" << msg.KP[2] << std::endl;             
                 break;
             case '4':
-                // 起立
-                msg.KD[0] ++;  // 或任何 0-255 的值
+                
+                msg.KD[0] ++;  
                 msg.KD[0+3] ++;
                 msg.KD[0+6] ++;
                 msg.KD[0+9] ++;
                 std::cout << "髋关节KD="<< msg.KD[0] <<std::endl;             
                 break;
             case '5':
-                msg.KD[1] ++;  // 或任何 0-255 的值
+                msg.KD[1] ++; 
                 msg.KD[1+3] ++;
                 msg.KD[1+6] ++;
                 msg.KD[1+9] ++;
@@ -123,8 +125,15 @@ int main(int argc, char **argv)
                 std::cout << "" <<  std::endl;            
                 break;
             case '8':
-
                 std::cout << ""<< std::endl;             
+                break;
+            case 'w':
+                msg.gait = 1;
+                std::cout << "站立" <<  std::endl;            
+                break;
+            case 's':
+                msg.gait = 2;
+                std::cout << "座下"<< std::endl;             
                 break;
             case 'x':
                 

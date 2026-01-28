@@ -7,25 +7,29 @@ bengine_legged_msgs::LowCmd lowCmd;
 bengine_legged_msgs::LowState lowState;
 bengine_legged_msgs::MotorPD motorPD;
 
+void motion_init()
+{
+    paramInit();
+}
 // These parameters are only for reference.
 // Actual patameters need to be debugged if you want to run on real robot.
 void paramInit()
 {
     for(int i=0; i<4; i++){
         
-        lowCmd.motorCmd[i*3+0].Kp = 5;
+        lowCmd.motorCmd[i*3+0].Kp = 100;
         lowCmd.motorCmd[i*3+0].velocity = 0;
-        lowCmd.motorCmd[i*3+0].Kd = 1;
+        lowCmd.motorCmd[i*3+0].Kd = 5;
         lowCmd.motorCmd[i*3+0].torque = 0;
         
-        lowCmd.motorCmd[i*3+1].Kp = 10;
+        lowCmd.motorCmd[i*3+1].Kp = 135;
         lowCmd.motorCmd[i*3+1].velocity = 0;
-        lowCmd.motorCmd[i*3+1].Kd = 2;
+        lowCmd.motorCmd[i*3+1].Kd = 15;
         lowCmd.motorCmd[i*3+1].torque = 0;
        
-        lowCmd.motorCmd[i*3+2].Kp = 10;
+        lowCmd.motorCmd[i*3+2].Kp = 150;
         lowCmd.motorCmd[i*3+2].velocity = 0;
-        lowCmd.motorCmd[i*3+2].Kd = 2;
+        lowCmd.motorCmd[i*3+2].Kd = 20;
         lowCmd.motorCmd[i*3+2].torque = 0;
     }
     for(int i=0; i<12; i++){
@@ -35,37 +39,41 @@ void paramInit()
 
 void stand()
 {   
-    double pos[12] = {0.0, -0.5, -1.3, -0.0, 0.5, -1.3, 
-                      0.0, 0.5, 1.3, -0.0, -0.5, 1.3};
+    double pos[12] = {0.0, -0.26, 1.0, -0.0, 0.26, -1.0, 
+                      -0.0, 0.26, -1.0, 0.0, -0.26, 1.0};
     moveAllPosition(pos, 2*1000);
 }
 
-void motion_init()
+void sit()
 {
-    paramInit();
-    stand();
+    double pos[12] = {0.0, -0.01, 0.1, -0.0, 0.01, -0.1, 
+                      -0.0, 0.01, -0.1, 0.0, -0.01, 0.1};
+    moveAllPosition(pos, 4*1000);
 }
 
 void sendServoCmd()
 {
-    for(int i=0; i<4; i++){
+    if(motorPD.KP[0]>0)
+    {
+        for(int i=0; i<4; i++){
+            
+            lowCmd.motorCmd[i*3+0].Kp = motorPD.KP[i*3+0];
+            lowCmd.motorCmd[i*3+0].velocity = 0;
+            lowCmd.motorCmd[i*3+0].Kd = motorPD.KD[i*3+0];
+            lowCmd.motorCmd[i*3+0].torque = 0;
+            
+            lowCmd.motorCmd[i*3+1].Kp = motorPD.KP[i*3+1];
+            lowCmd.motorCmd[i*3+1].velocity = 0;
+            lowCmd.motorCmd[i*3+1].Kd = motorPD.KD[i*3+1];
+            lowCmd.motorCmd[i*3+1].torque = 0;
         
-        lowCmd.motorCmd[i*3+0].Kp = motorPD.KP[i*3+0];
-        lowCmd.motorCmd[i*3+0].velocity = 0;
-        lowCmd.motorCmd[i*3+0].Kd = motorPD.KD[i*3+0];
-        lowCmd.motorCmd[i*3+0].torque = 0;
-        
-        lowCmd.motorCmd[i*3+1].Kp = motorPD.KP[i*3+1];
-        lowCmd.motorCmd[i*3+1].velocity = 0;
-        lowCmd.motorCmd[i*3+1].Kd = motorPD.KD[i*3+1];
-        lowCmd.motorCmd[i*3+1].torque = 0;
-       
-        lowCmd.motorCmd[i*3+2].Kp = motorPD.KP[i*3+1];
-        lowCmd.motorCmd[i*3+2].velocity = 0;
-        lowCmd.motorCmd[i*3+2].Kd = motorPD.KD[i*3+1];
-        lowCmd.motorCmd[i*3+2].torque = 0;
+            lowCmd.motorCmd[i*3+2].Kp = motorPD.KP[i*3+2];
+            lowCmd.motorCmd[i*3+2].velocity = 0;
+            lowCmd.motorCmd[i*3+2].Kd = motorPD.KD[i*3+2];
+            lowCmd.motorCmd[i*3+2].torque = 0;
+        }
     }
-
+        
     for(int m=0; m<12; m++){
         servo_pub[m].publish(lowCmd.motorCmd[m]);
     }

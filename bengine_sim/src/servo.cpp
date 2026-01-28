@@ -50,6 +50,7 @@ public:
     {
         motorPD.KP = msg.KP;
         motorPD.KD = msg.KD;
+        motorPD.gait = msg.gait;
     }
 
     void imuCallback(const sensor_msgs::Imu & msg)
@@ -195,7 +196,7 @@ private:
 
 int main(int argc, char **argv)
 {
-    ros::init(argc, argv, "laikago_gazebo_servo");
+    ros::init(argc, argv, "bengine_gazebo_servo");
 
     multiThread listen_publish_obj;
     ros::AsyncSpinner spinner(1); // one threads
@@ -222,13 +223,27 @@ int main(int argc, char **argv)
     
 
     motion_init();
+    motorPD.gait = 1;
 
     while (ros::ok()){
-        /*
-        control logic
-        */
-        lowState_pub.publish(lowState);
-        sendServoCmd();
+        if(motorPD.gait==1)
+        {
+            stand();
+            while(ros::ok()&&motorPD.gait==1)
+            {
+                sendServoCmd();
+            }
+        }
+        if(motorPD.gait==2)
+        {
+            sit();
+            while(ros::ok()&&motorPD.gait==2)
+            {
+                sendServoCmd();
+            }
+        }
+        // lowState_pub.publish(lowState);
+        // sendServoCmd();
     }
     return 0;
 }
